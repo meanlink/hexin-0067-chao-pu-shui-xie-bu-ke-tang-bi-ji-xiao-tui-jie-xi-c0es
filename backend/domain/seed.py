@@ -4,6 +4,11 @@ from domain.demo import reference
 def seed(conn):
     with conn.cursor() as cursor:
         cursor.executemany(
+            "INSERT INTO rulers(code,label,full_scale) VALUES (%s,%s,%s) ON CONFLICT (code) DO NOTHING",
+            [("RULER-1000", "千格尺", 1000),
+             ("RULER-500", "五百格尺", 500)],
+        )
+        cursor.executemany(
             "INSERT INTO cloth_zones(code,label,cloth_ref,weave,ghost_limit) VALUES (%s,%s,%s,%s,%s) ON CONFLICT (code) DO NOTHING",
             [("STRIP-NORTH","同布北侧笔迹区","CLOTH-7","open",115),
              ("STRIP-SOUTH","同布南侧笔迹区","CLOTH-7","open",115),

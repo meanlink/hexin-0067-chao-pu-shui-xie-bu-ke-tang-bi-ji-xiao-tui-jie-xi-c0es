@@ -14,8 +14,8 @@ def zone(conn,code,*,lock=False):
 def inventory(conn,code):
     row=zone(conn,code)
     row["booking"]=conn.execute(
-        "SELECT id,reference,next_group,state FROM zone_turns WHERE zone_code=%s "
-        "AND state IN ('queued','waiting','retry','ready')",(code,),
+        "SELECT id,reference,next_group,state,headcount FROM zone_turns WHERE zone_code=%s "
+        "AND state IN ('queued','waiting','retry','ready','ruler_review')",(code,),
     ).fetchone()
     return row
 
